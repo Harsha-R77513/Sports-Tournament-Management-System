@@ -1,0 +1,260 @@
+/* ===== Basic page style ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0a0a2e;          /* dark blue background */
+  color: #ffffff;
+}
+
+/* ===== Menu bar at the top ===== */
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: #0a0a2e;
+  border-bottom: 1px solid #e879f9;
+  z-index: 10;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e879f9;               /* pink */
+}
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 20px;
+}
+nav a:hover {
+  color: #e879f9;
+}
+
+/* ===== Home (hero) section ===== */
+.hero {
+  text-align: center;
+  padding: 110px 20px;
+  margin: 20px;
+  border-radius: 0 0 60px 60px;
+  background: linear-gradient(135deg, #1b1470, #7c3aed);   /* blue to purple */
+}
+.hero h1 {
+  font-size: 48px;
+  margin: 0 0 10px 0;
+}
+
+/* ===== Sections ===== */
+section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px 10px 20px;
+}
+.hero {
+  max-width: none;
+}
+h2 {
+  text-align: center;
+  color: #e879f9;
+  font-size: 32px;
+}
+
+/* ===== White-glow boxes that hold the forms ===== */
+.box {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 24px;
+  border: 1px solid #e879f9;
+  border-radius: 16px;
+  background: #14125a;
+}
+.box h3 {
+  margin-top: 0;
+  text-align: center;
+}
+
+/* ===== Input boxes and dropdowns ===== */
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  margin-bottom: 12px;
+  border: 1px solid #e879f9;
+  border-radius: 8px;
+  background: #0a0a3c;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* ===== Buttons ===== */
+button, .button {
+  display: inline-block;
+  padding: 11px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #f472b6, #7c3aed);    /* pink to purple */
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover {
+  opacity: 0.85;
+}
+.box button {
+  display: block;
+  margin: 0 auto;
+}
+.secondary {
+  background: #3b2a7a;
+}
+.center {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* ===== Team cards ===== */
+.teamCard {
+  background: #14125a;
+  border: 1px solid #7c3aed;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.teamCard h4 {
+  margin: 0 0 4px 0;
+  color: #bfe3ff;
+  font-size: 20px;
+}
+.player {
+  display: inline-block;
+  margin: 8px 8px 0 0;
+  padding: 4px 12px;
+  border: 1px solid #e879f9;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* ===== Small red x button to remove a player ===== */
+.removeBtn {
+  padding: 0;
+  margin-left: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c2185b;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+/* ===== Matches ===== */
+.roundTitle {
+  color: #e879f9;
+  margin-top: 20px;
+}
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 10px;
+  background: #14125a;
+  border: 1px solid #7c3aed;
+  border-radius: 12px;
+}
+.match .teamText {
+  width: 160px;
+  font-weight: bold;
+}
+.match input {
+  width: 60px;
+  margin: 0;
+  text-align: center;
+}
+.scoreText {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* ===== Points table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #14125a;
+  border-radius: 12px;
+}
+th, td {
+  padding: 12px 8px;
+  text-align: center;
+  border-bottom: 1px solid #3b2a7a;
+}
+th {
+  color: #e879f9;
+}
+td.left, th.left {
+  text-align: left;
+}
+.pointsCell {
+  font-size: 20px;
+  font-weight: bold;
+}
+.champion {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 2px solid gold;
+  border-radius: 14px;
+  color: gold;
+  font-size: 26px;
+}
+
+/* ===== Small texts ===== */
+.info {
+  text-align: center;
+  color: #f472b6;
+}
+.empty {
+  text-align: center;
+  color: #a9a5d9;
+}
+
+/* ===== Messages ===== */
+#serverWarning {
+  display: none;
+  margin: 15px 20px 0 20px;
+  padding: 14px;
+  text-align: center;
+  background: #8b1c3f;
+  border-radius: 10px;
+}
+#message {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+.good { background: #6d28d9; }
+.bad  { background: #c2185b; }
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 70px;
+  padding: 30px 10px;
+  text-align: center;
+  border-top: 1px solid #e879f9;
+  color: #a9a5d9;
+}
+
+/* ===== Small screens (mobile) ===== */
+@media (max-width: 700px) {
+  header { padding: 12px 16px; }
+  nav a { margin-left: 10px; font-size: 14px; }
+  .hero h1 { font-size: 32px; }
+  .match { flex-wrap: wrap; }
+}
