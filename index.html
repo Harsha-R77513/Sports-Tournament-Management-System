@@ -6,13 +6,12 @@
 
   <title>ArenaX - Sports Tournament Management System</title>
 
-  <!-- CONNECT CSS -->
-  <link rel="stylesheet" href="frontend/styles.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="frontend/style.css">
 </head>
 
 <body>
 
-  <!-- MENU BAR -->
   <header>
     <div class="logo">ArenaX</div>
 
@@ -25,28 +24,22 @@
     </nav>
   </header>
 
-  <!-- BACKEND WARNING -->
   <div id="serverWarning">
     Java backend is not running. Start it first, then refresh this page.
   </div>
 
-  <!-- HOME -->
   <section id="home" class="hero">
     <h1>Welcome to ArenaX</h1>
     <p>Sports Tournament Management System</p>
     <a class="button" href="#create">Explore Now</a>
   </section>
 
-  <!-- CREATE TOURNAMENT -->
   <section id="create">
     <h2>Create Tournament</h2>
 
     <div class="box">
-      <input
-        type="text"
-        id="tournamentName"
-        placeholder="Tournament name"
-      >
+      <input type="text" id="tournamentName"
+             placeholder="Tournament name">
 
       <select id="sportChoice">
         <option value="Football">Football (win 3, draw 1)</option>
@@ -54,32 +47,20 @@
         <option value="Basketball">Basketball (win 2, no draw)</option>
       </select>
 
-      <button onclick="createTournament()">
-        Create Tournament
-      </button>
+      <button onclick="createTournament()">Create Tournament</button>
 
       <p id="tournamentInfo" class="info"></p>
     </div>
   </section>
 
-  <!-- TEAMS AND PLAYERS -->
   <section id="teams">
     <h2>Teams and Players</h2>
 
     <div class="box">
       <h3>Add Team</h3>
 
-      <input
-        type="text"
-        id="teamName"
-        placeholder="Team name"
-      >
-
-      <input
-        type="text"
-        id="coachName"
-        placeholder="Coach name"
-      >
+      <input type="text" id="teamName" placeholder="Team name">
+      <input type="text" id="coachName" placeholder="Coach name">
 
       <button onclick="addTeam()">Add Team</button>
     </div>
@@ -89,23 +70,11 @@
 
       <select id="teamChoice"></select>
 
-      <input
-        type="text"
-        id="playerName"
-        placeholder="Player name"
-      >
-
-      <input
-        type="number"
-        id="jerseyNumber"
-        placeholder="Jersey number (1-99)"
-      >
-
-      <input
-        type="text"
-        id="position"
-        placeholder="Position (e.g. Striker)"
-      >
+      <input type="text" id="playerName" placeholder="Player name">
+      <input type="number" id="jerseyNumber"
+             placeholder="Jersey number (1-99)">
+      <input type="text" id="position"
+             placeholder="Position (e.g. Striker)">
 
       <button onclick="addPlayer()">Add Player</button>
     </div>
@@ -113,44 +82,35 @@
     <div id="teamList"></div>
   </section>
 
-  <!-- FIXTURES AND RESULTS -->
   <section id="fixtures">
     <h2>Fixtures and Results</h2>
 
     <div class="center">
-      <button onclick="makeFixtures()">
-        Generate Fixtures
-      </button>
+      <button onclick="makeFixtures()">Generate Fixtures</button>
     </div>
 
     <div id="matchList"></div>
   </section>
 
-  <!-- POINTS TABLE -->
   <section id="standings">
     <h2>Points Table</h2>
 
     <div id="championBox"></div>
-
     <div id="pointsTable"></div>
 
     <div class="center">
-      <button class="secondary" onclick="resetAll()">
-        Start Over
-      </button>
+      <button class="secondary" onclick="resetAll()">Start Over</button>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <p>ArenaX - Sports Tournament Management System</p>
     <p>Java Mini Project | Object Oriented Programming with Java</p>
   </footer>
 
-  <!-- MESSAGE -->
   <div id="message"></div>
 
-  <!-- CONNECT JAVASCRIPT -->
+  <!-- JavaScript -->
   <script src="frontend/script.js"></script>
 
 </body>
