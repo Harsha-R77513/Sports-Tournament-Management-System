@@ -1,18 +1,14 @@
 
 // ====================================================================
 // ArenaX - Sports Tournament Management System
-// Frontend JavaScript
+// Complete Frontend JavaScript
+// Connected to the live Java backend on Render
 // ====================================================================
 
-// Java Backend API
-const API = "http://localhost:8080/api";
+const API = "https://arenax-backend-0qpc.onrender.com/api";
 
-// Current tournament data
 let data = null;
-
-// Prevent multiple simultaneous requests
 let requestRunning = false;
-
 
 // ====================================================================
 // 1. MESSAGE DISPLAY
@@ -32,13 +28,11 @@ function showMessage(message, good) {
     }, 3000);
 }
 
-
 // ====================================================================
 // 2. BACKEND CONNECTION
 // ====================================================================
 
 async function apiRequest(path, fields = null) {
-
     const options = {};
 
     if (fields !== null) {
@@ -66,13 +60,11 @@ async function apiRequest(path, fields = null) {
     return answer;
 }
 
-
 // ====================================================================
 // 3. LOCAL STORAGE
 // ====================================================================
 
 function getSavedActions() {
-
     try {
         return JSON.parse(
             localStorage.getItem("arenaxActions") || "[]"
@@ -82,9 +74,7 @@ function getSavedActions() {
     }
 }
 
-
 function saveAction(path, fields) {
-
     if (path === "/reset") {
         localStorage.removeItem("arenaxActions");
         localStorage.removeItem("arenaxData");
@@ -108,17 +98,13 @@ function saveAction(path, fields) {
     );
 }
 
-
 // ====================================================================
 // 4. RESTORE SAVED DATA
 // ====================================================================
 
 async function restoreToJava(actions) {
-
     try {
-
         for (const action of actions) {
-
             await apiRequest(
                 action.path,
                 action.fields
@@ -135,11 +121,9 @@ async function restoreToJava(actions) {
         );
 
         showEverything();
-
         showMessage("Saved data restored!", true);
 
     } catch (error) {
-
         console.error("Restore error:", error);
 
         showMessage(
@@ -149,17 +133,14 @@ async function restoreToJava(actions) {
     }
 }
 
-
 // ====================================================================
 // 5. LOAD DATA WHEN WEBSITE OPENS
 // ====================================================================
 
 async function loadFromJava() {
-
     const warning = document.getElementById("serverWarning");
 
     try {
-
         const answer = await apiRequest("/state");
 
         warning.style.display = "none";
@@ -167,11 +148,8 @@ async function loadFromJava() {
         const actions = getSavedActions();
 
         if (!answer.active && actions.length > 0) {
-
             await restoreToJava(actions);
-
         } else {
-
             data = answer;
 
             localStorage.setItem(
@@ -183,7 +161,6 @@ async function loadFromJava() {
         }
 
     } catch (error) {
-
         console.error("Backend connection error:", error);
 
         warning.style.display = "block";
@@ -191,11 +168,8 @@ async function loadFromJava() {
         const saved = localStorage.getItem("arenaxData");
 
         if (saved) {
-
             try {
-
                 data = JSON.parse(saved);
-
                 showEverything();
 
                 showMessage(
@@ -204,13 +178,10 @@ async function loadFromJava() {
                 );
 
             } catch (storageError) {
-
                 console.error("Saved data error:", storageError);
-
             }
 
         } else {
-
             showMessage(
                 "Cannot connect to Java backend.",
                 false
@@ -219,22 +190,22 @@ async function loadFromJava() {
     }
 }
 
-
 // ====================================================================
 // 6. SEND DATA TO JAVA
 // ====================================================================
 
 async function sendToJava(path, fields, successMessage) {
-
     if (requestRunning) {
-        showMessage("Please wait for the current operation.", false);
+        showMessage(
+            "Please wait for the current operation.",
+            false
+        );
         return;
     }
 
     requestRunning = true;
 
     try {
-
         const answer = await apiRequest(path, fields);
 
         saveAction(path, fields);
@@ -249,20 +220,17 @@ async function sendToJava(path, fields, successMessage) {
         document.getElementById("serverWarning").style.display = "none";
 
         showEverything();
-
         showMessage(successMessage, true);
 
         return true;
 
     } catch (error) {
-
         console.error("Request error:", error);
 
         if (
             error.message.includes("Failed to fetch") ||
             error.message.includes("NetworkError")
         ) {
-
             document.getElementById("serverWarning").style.display = "block";
 
             showMessage(
@@ -271,25 +239,21 @@ async function sendToJava(path, fields, successMessage) {
             );
 
         } else {
-
             showMessage(error.message, false);
         }
 
         return false;
 
     } finally {
-
         requestRunning = false;
     }
 }
-
 
 // ====================================================================
 // 7. CREATE TOURNAMENT
 // ====================================================================
 
 async function createTournament() {
-
     const name = document.getElementById("tournamentName").value.trim();
 
     const sport = document.getElementById("sportChoice").value;
@@ -313,13 +277,11 @@ async function createTournament() {
     }
 }
 
-
 // ====================================================================
 // 8. ADD TEAM
 // ====================================================================
 
 async function addTeam() {
-
     const name = document.getElementById("teamName").value.trim();
 
     const coach = document.getElementById("coachName").value.trim();
@@ -344,13 +306,11 @@ async function addTeam() {
     }
 }
 
-
 // ====================================================================
 // 9. ADD PLAYER
 // ====================================================================
 
 async function addPlayer() {
-
     const team = document.getElementById("teamChoice").value;
 
     const name = document.getElementById("playerName").value.trim();
@@ -376,7 +336,10 @@ async function addPlayer() {
         jerseyNumber < 1 ||
         jerseyNumber > 99
     ) {
-        showMessage("Jersey number must be between 1 and 99.", false);
+        showMessage(
+            "Jersey number must be between 1 and 99.",
+            false
+        );
         return;
     }
 
@@ -398,13 +361,11 @@ async function addPlayer() {
     }
 }
 
-
 // ====================================================================
 // 10. REMOVE PLAYER
 // ====================================================================
 
 async function removePlayer(teamIndex, playerIndex) {
-
     if (!data || !data.teams) return;
 
     const team = data.teams[teamIndex];
@@ -419,7 +380,6 @@ async function removePlayer(teamIndex, playerIndex) {
             " from " + team.name + "?"
         )
     ) {
-
         await sendToJava(
             "/removeplayer",
             {
@@ -431,13 +391,11 @@ async function removePlayer(teamIndex, playerIndex) {
     }
 }
 
-
 // ====================================================================
 // 11. GENERATE FIXTURES
 // ====================================================================
 
 async function makeFixtures() {
-
     if (!data || !data.active) {
         showMessage("Create a tournament first.", false);
         return;
@@ -455,13 +413,11 @@ async function makeFixtures() {
     );
 }
 
-
 // ====================================================================
 // 12. SAVE MATCH RESULT
 // ====================================================================
 
 async function saveResult(matchId) {
-
     const score1Field = document.getElementById("score1_" + matchId);
 
     const score2Field = document.getElementById("score2_" + matchId);
@@ -469,7 +425,6 @@ async function saveResult(matchId) {
     if (!score1Field || !score2Field) return;
 
     const score1 = score1Field.value;
-
     const score2 = score2Field.value;
 
     if (score1 === "" || score2 === "") {
@@ -498,17 +453,14 @@ async function saveResult(matchId) {
     );
 }
 
-
 // ====================================================================
 // 13. RESET TOURNAMENT
 // ====================================================================
 
 async function resetAll() {
-
     if (
         confirm("Delete this tournament and start again?")
     ) {
-
         await sendToJava(
             "/reset",
             {},
@@ -517,57 +469,44 @@ async function resetAll() {
     }
 }
 
-
 // ====================================================================
 // 14. DISPLAY ALL DATA
 // ====================================================================
 
 function showEverything() {
-
     if (!data) return;
 
     showTournamentInfo();
-
     showTeams();
-
     showMatches();
-
     showPointsTable();
 }
-
 
 // ====================================================================
 // 15. DISPLAY TOURNAMENT INFORMATION
 // ====================================================================
 
 function showTournamentInfo() {
-
     const info = document.getElementById("tournamentInfo");
 
     if (data.active) {
-
         info.innerHTML =
             "Current tournament: <b>" +
             escapeHTML(data.name) +
             "</b> (" +
             escapeHTML(data.sport) +
             ")";
-
     } else {
-
         info.innerHTML = "No tournament created yet.";
     }
 }
-
 
 // ====================================================================
 // 16. HTML SAFETY
 // ====================================================================
 
 function escapeHTML(value) {
-
     return String(value ?? "").replace(/[&<>"']/g, function (character) {
-
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -580,19 +519,16 @@ function escapeHTML(value) {
     });
 }
 
-
 // ====================================================================
 // 17. DISPLAY TEAMS AND PLAYERS
 // ====================================================================
 
 function showTeams() {
-
     const list = document.getElementById("teamList");
 
     const dropdown = document.getElementById("teamChoice");
 
     if (!data.active || !data.teams || data.teams.length === 0) {
-
         list.innerHTML = "<p class='empty'>No teams yet.</p>";
 
         dropdown.innerHTML = "<option value=''>Select Team</option>";
@@ -605,7 +541,6 @@ function showTeams() {
     let options = "<option value=''>Select Team</option>";
 
     for (let i = 0; i < data.teams.length; i++) {
-
         const team = data.teams[i];
 
         options +=
@@ -620,7 +555,6 @@ function showTeams() {
         html += "<span>Coach: " + escapeHTML(team.coach) + "</span><br>";
 
         for (let k = 0; k < team.players.length; k++) {
-
             const player = team.players[k];
 
             html += "<span class='player'>";
@@ -654,17 +588,14 @@ function showTeams() {
     }
 }
 
-
 // ====================================================================
 // 18. DISPLAY FIXTURES AND RESULTS
 // ====================================================================
 
 function showMatches() {
-
     const box = document.getElementById("matchList");
 
     if (!data.active || !data.matches || data.matches.length === 0) {
-
         box.innerHTML =
             "<p class='empty'>" +
             "Fixtures will appear here after you click Generate Fixtures." +
@@ -678,14 +609,12 @@ function showMatches() {
     const oldInputs = box.getElementsByTagName("input");
 
     for (let i = 0; i < oldInputs.length; i++) {
-
         typed[oldInputs[i].id] = oldInputs[i].value;
     }
 
     let html = "";
 
     for (let i = 0; i < data.matches.length; i++) {
-
         const match = data.matches[i];
 
         html += "<div class='match'>";
@@ -696,7 +625,6 @@ function showMatches() {
             "</span>";
 
         if (match.played) {
-
             html +=
                 "<span class='scoreText'>" +
                 escapeHTML(match.score1) +
@@ -710,7 +638,6 @@ function showMatches() {
                 "</span>";
 
         } else {
-
             html +=
                 "<input type='number' min='0' id='score1_" +
                 Number(match.id) +
@@ -740,7 +667,6 @@ function showMatches() {
     box.innerHTML = html;
 
     for (const id in typed) {
-
         const field = document.getElementById(id);
 
         if (field) {
@@ -749,19 +675,16 @@ function showMatches() {
     }
 }
 
-
 // ====================================================================
 // 19. DISPLAY POINTS TABLE
 // ====================================================================
 
 function showPointsTable() {
-
     const box = document.getElementById("pointsTable");
 
     const champBox = document.getElementById("championBox");
 
     if (!data.active || !data.table || data.table.length === 0) {
-
         box.innerHTML =
             "<p class='empty'>The points table will appear here.</p>";
 
@@ -771,14 +694,11 @@ function showPointsTable() {
     }
 
     if (data.champion) {
-
         champBox.innerHTML =
             "<div class='champion'>Champion: " +
             escapeHTML(data.champion) +
             "</div>";
-
     } else {
-
         champBox.innerHTML = "";
     }
 
@@ -796,7 +716,6 @@ function showPointsTable() {
         "</tr>";
 
     for (let i = 0; i < data.table.length; i++) {
-
         const team = data.table[i];
 
         html += "<tr>";
@@ -833,15 +752,12 @@ function showPointsTable() {
     box.innerHTML = html;
 }
 
-
 // ====================================================================
 // 20. START WEBSITE
 // ====================================================================
 
 document.addEventListener("DOMContentLoaded", function () {
-
     alert("WELCOME TO ARENAX! START EXPLORING.");
 
     loadFromJava();
-
 });
